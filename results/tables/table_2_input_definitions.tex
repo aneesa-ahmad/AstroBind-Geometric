@@ -1,0 +1,48 @@
+\begin{tabular}{llllll}
+\toprule
+{} &                                 name &          category &                                         definition &                      unit &    type \\
+column                     &                                      &                   &                                                    &                           &         \\
+\midrule
+n\_hbonds\_donated           &            Number of H-bonds donated &         H-bonding &            Hydrogen bonds donated by the adsorbate &                     count &     int \\
+n\_hbonds\_accepted          &           Number of H-bonds accepted &         H-bonding &           Hydrogen bonds accepted by the adsorbate &                     count &     int \\
+n\_hbonds\_total             &              Number of H-bonds total &         H-bonding &         Sum of donated and accepted hydrogen bonds &                     count &     int \\
+avg\_hbond\_distance         &              Average H-bond distance &         H-bonding &         Mean donor-acceptor hydrogen-bond distance &                  Angstrom &   float \\
+min\_hbond\_distance         &              Minimum H-bond distance &         H-bonding &     Shortest donor-acceptor hydrogen-bond distance &                  Angstrom &   float \\
+avg\_hbond\_angle            &                 Average H-bond angle &         H-bonding &                        Mean donor-H-acceptor angle &                   degrees &   float \\
+n\_dangling\_oh\_near         &                   Dangling OH nearby &       Dangling OH &              Dangling O-H groups within 5 Angstrom &                     count &     int \\
+nearest\_dangling\_oh\_dist   &         Nearest dangling OH distance &       Dangling OH &       Distance to the closest dangling OH hydrogen &                  Angstrom &   float \\
+avg\_dangling\_oh\_dist       &         Average dangling OH distance &       Dangling OH &             Mean distance to dangling OH hydrogens &                  Angstrom &   float \\
+min\_ads\_surf\_distance      &   Minimum adsorbate-surface distance &         Geometric &            Minimum adsorbate-surface atom distance &                  Angstrom &   float \\
+avg\_ads\_surf\_distance      &   Average adsorbate-surface distance &         Geometric &      Mean pairwise adsorbate-surface atom distance &                  Angstrom &   float \\
+ads\_com\_to\_surface         &  Adsorbate centre of mass to cluster &    Centre of mass &  Vertical distance from the adsorbate centre of... &                  Angstrom &   float \\
+water\_density\_3A           &             Water density 3 Angstrom &     Water density &             Local oxygen density within 3 Angstrom &  atoms per cubic Angstrom &   float \\
+water\_density\_5A           &             Water density 5 Angstrom &     Water density &             Local oxygen density within 5 Angstrom &  atoms per cubic Angstrom &   float \\
+water\_density\_7A           &             Water density 7 Angstrom &     Water density &             Local oxygen density within 7 Angstrom &  atoms per cubic Angstrom &   float \\
+n\_water\_neighbors\_3A       &          Water neighbours 3 Angstrom &     Water density &             Cluster oxygen atoms within 3 Angstrom &                     count &     int \\
+n\_water\_neighbors\_5A       &          Water neighbours 5 Angstrom &     Water density &             Cluster oxygen atoms within 5 Angstrom &                     count &     int \\
+ads\_coordination\_number    &        Adsorbate coordination number &         Geometric &     Mean number of cluster atoms within 4 Angstrom &                     count &   float \\
+surface\_contact\_area       &                 Cluster contact area &    Centre of mass &  Unique cluster atoms within 3.5 Angstrom of th... &                     count &     int \\
+ads\_com\_x                  &           Adsorbate centre of mass x &    Centre of mass &       x coordinate of the adsorbate centre of mass &                  Angstrom &   float \\
+ads\_com\_y                  &           Adsorbate centre of mass y &    Centre of mass &       y coordinate of the adsorbate centre of mass &                  Angstrom &   float \\
+ads\_com\_z                  &           Adsorbate centre of mass z &    Centre of mass &       z coordinate of the adsorbate centre of mass &                  Angstrom &   float \\
+surface\_com\_z              &             Cluster centre of mass z &    Centre of mass &   z coordinate of the water cluster centre of mass &                  Angstrom &   float \\
+n\_atoms\_adsorbate          &         Number of atoms in adsorbate &         Geometric &                  Total atom count of the adsorbate &                     count &     int \\
+n\_atoms\_surface            &     Number of atoms in water cluster &         Geometric &              Total atom count of the water cluster &                     count &     int \\
+n\_surface\_hbonds\_near\_ads  &       Cluster H-bonds near adsorbate &         H-bonding &  Water-water hydrogen bonds within 5 Angstrom o... &                     count &     int \\
+hbond\_network\_density      &               H-bond network density &         H-bonding &  Nearby water-water hydrogen bonds divided by w... &             dimensionless &   float \\
+avg\_hbond\_distance\_missing &              No hydrogen bond formed &         Indicator &  1 when the adsorbate forms no hydrogen bond, 0... &             dimensionless &  binary \\
+adsorbate\_c2h2             &                    Adsorbate is C2H2 &  Species identity &          1 when the adsorbate is C2H2, 0 otherwise &             dimensionless &  binary \\
+adsorbate\_ch2o             &                    Adsorbate is H2CO &  Species identity &          1 when the adsorbate is H2CO, 0 otherwise &             dimensionless &  binary \\
+adsorbate\_ch2oh            &                   Adsorbate is CH2OH &  Species identity &         1 when the adsorbate is CH2OH, 0 otherwise &             dimensionless &  binary \\
+adsorbate\_ch3              &                     Adsorbate is CH3 &  Species identity &           1 when the adsorbate is CH3, 0 otherwise &             dimensionless &  binary \\
+adsorbate\_ch3o             &                    Adsorbate is CH3O &  Species identity &          1 when the adsorbate is CH3O, 0 otherwise &             dimensionless &  binary \\
+adsorbate\_ch3oh            &                   Adsorbate is CH3OH &  Species identity &         1 when the adsorbate is CH3OH, 0 otherwise &             dimensionless &  binary \\
+adsorbate\_ch4              &                     Adsorbate is CH4 &  Species identity &           1 when the adsorbate is CH4, 0 otherwise &             dimensionless &  binary \\
+adsorbate\_co               &                      Adsorbate is CO &  Species identity &            1 when the adsorbate is CO, 0 otherwise &             dimensionless &  binary \\
+adsorbate\_co2              &                     Adsorbate is CO2 &  Species identity &           1 when the adsorbate is CO2, 0 otherwise &             dimensionless &  binary \\
+adsorbate\_h2o              &                     Adsorbate is H2O &  Species identity &           1 when the adsorbate is H2O, 0 otherwise &             dimensionless &  binary \\
+adsorbate\_hco              &                     Adsorbate is HCO &  Species identity &           1 when the adsorbate is HCO, 0 otherwise &             dimensionless &  binary \\
+adsorbate\_hcooh            &                   Adsorbate is HCOOH &  Species identity &         1 when the adsorbate is HCOOH, 0 otherwise &             dimensionless &  binary \\
+adsorbate\_oh               &                      Adsorbate is OH &  Species identity &            1 when the adsorbate is OH, 0 otherwise &             dimensionless &  binary \\
+\bottomrule
+\end{tabular}

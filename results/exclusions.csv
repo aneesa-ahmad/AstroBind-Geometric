@@ -1,0 +1,5 @@
+step,structures
+all structures,1429
+after removing duplicate binding sites,1426
+after removing structures whose adsorbate is not bound to the cluster,1362
+after removing structures missing one of the three functionals for their species,1308

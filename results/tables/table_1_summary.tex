@@ -1,0 +1,25 @@
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l c cc cc cc c@{}}
+\toprule
+ & & \multicolumn{2}{c}{DFT (K)} & \multicolumn{2}{c}{ML (K)} & \multicolumn{2}{c}{Cross-validated} & Withheld \\
+\cmidrule(lr){3-4}
+\cmidrule(lr){5-6}
+\cmidrule(lr){7-8}
+\cmidrule(l){9-9}
+Species & $N$ & $\mu$ & $\sigma$ & $\mu$ & $\sigma$ & $R^{2}$ & MAE (K) & MAE (K) \\
+\midrule
+CH$_3$OH     & 141 & 3292 & 964 & 3266 & 833 & 0.66 & 398 & \dots \\
+H$_2$O       & 99 & 3395 & 925 & 3407 & 770 & 0.62 & 421 & \dots \\
+CO           & 95 & 662 & 319 & 713 & 178 & -0.14 & 218 & \dots \\
+HCO          & 90 & 1672 & 571 & 1661 & 401 & 0.36 & 312 & 389 \\
+OH           & 102 & 3194 & 1164 & 3274 & 1019 & 0.58 & 518 & 638 \\
+CO$_2$       & 91 & 1515 & 414 & 1504 & 250 & 0.32 & 237 & \dots \\
+H$_2$CO      & 102 & 2524 & 596 & 2496 & 516 & 0.58 & 292 & \dots \\
+CH$_3$O      & 106 & 2318 & 565 & 2381 & 391 & 0.12 & 352 & 536 \\
+CH$_2$OH     & 94 & 3594 & 1204 & 3621 & 1029 & 0.77 & 399 & 514 \\
+HCOOH        & 104 & 4737 & 1200 & 4611 & 1011 & 0.74 & 465 & \dots \\
+CH$_4$       & 99 & 417 & 170 & 474 & 134 & -0.09 & 132 & \dots \\
+C$_2$H$_2$   & 94 & 1744 & 495 & 1755 & 354 & 0.30 & 284 & \dots \\
+CH$_3$       & 91 & 794 & 273 & 875 & 245 & 0.08 & 184 & 254 \\
+\bottomrule
+\end{tabular*}

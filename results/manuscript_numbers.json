@@ -1,0 +1,120 @@
+{
+  "3.1 per-species accuracy": {
+    "pooled": {
+      "R2": 0.8904297444297095,
+      "RMSE_K": 487.5081160651804,
+      "MAE_K": 329.1112351160714,
+      "n": 1308
+    },
+    "calibration_slope": 0.8843744579658834,
+    "sd_ratio_predicted_over_actual": 0.9371505965485964,
+    "quartile_MAE_K": {
+      "weakest": 198.53886440033762,
+      "second": 283.01708796936464,
+      "third": 294.96755496191116,
+      "strongest": 539.9214331326724
+    },
+    "quartile_edges_K": {
+      "25th": 1172.6439712008312,
+      "75th": 3197.330475165345
+    },
+    "learning_curve": [
+      {
+        "n_groups": 4,
+        "R2_mean": 0.8702988287869203,
+        "R2_sd": 0.0413342194759107,
+        "MAE_K_mean": 358.55837688914534,
+        "MAE_K_sd": 57.19467798267203,
+        "n_structures": 358
+      },
+      {
+        "n_groups": 6,
+        "R2_mean": 0.89163724726849,
+        "R2_sd": 0.0170628353830481,
+        "MAE_K_mean": 334.1540077144996,
+        "MAE_K_sd": 37.60174610419758,
+        "n_structures": 541
+      },
+      {
+        "n_groups": 8,
+        "R2_mean": 0.8968975221788622,
+        "R2_sd": 0.0197504360187154,
+        "MAE_K_mean": 326.0077365915307,
+        "MAE_K_sd": 43.56461766334791,
+        "n_structures": 675
+      },
+      {
+        "n_groups": 10,
+        "R2_mean": 0.8902100606165891,
+        "R2_sd": 0.0244283070783058,
+        "MAE_K_mean": 330.4415579387927,
+        "MAE_K_sd": 42.38012203693194,
+        "n_structures": 916
+      },
+      {
+        "n_groups": 12,
+        "R2_mean": 0.8946120101501952,
+        "R2_sd": 0.0155622827971348,
+        "MAE_K_mean": 326.04250384650715,
+        "MAE_K_sd": 25.98574254056939,
+        "n_structures": 1074
+      },
+      {
+        "n_groups": 14,
+        "R2_mean": 0.8904297444297095,
+        "R2_sd": 0.0,
+        "MAE_K_mean": 329.1112351160714,
+        "MAE_K_sd": 0.0,
+        "n_structures": 1308
+      }
+    ]
+  },
+  "3.2 feature importance": {
+    "top_inputs_by_gain_per_cent": {
+      "min_ads_surf_distance": 26.92,
+      "n_hbonds_total": 22.05,
+      "min_hbond_distance": 11.62,
+      "adsorbate_c2h2": 4.73,
+      "adsorbate_co2": 4.33
+    },
+    "identity_share_of_gain_per_cent": 22.257122036599856,
+    "mean_abs_shap_by_binding_strength_K": {
+      "min_hbond_distance": {
+        "weak_K": 378.89923095703125,
+        "strong_K": 385.399658203125,
+        "ratio": 1.0171560845602003
+      },
+      "n_hbonds_total": {
+        "weak_K": 167.1851348876953,
+        "strong_K": 100.40130615234375,
+        "ratio": 0.600539672500113
+      },
+      "min_ads_surf_distance": {
+        "weak_K": 1525.2294921875,
+        "strong_K": 1140.726318359375,
+        "ratio": 0.7479047082438286
+      }
+    }
+  },
+  "3.3 radical transferability": {
+    "pooled_withheld": {
+      "R2": 0.7639999745845154,
+      "RMSE_K": 633.2986966528642,
+      "MAE_K": 472.56128647788995,
+      "n": 483
+    },
+    "per_species_withheld_MAE_K": {
+      "ch2oh": 513.8,
+      "oh": 637.5,
+      "hco": 388.6,
+      "ch3": 254.3,
+      "ch3o": 535.9
+    },
+    "shuffled_label_R2": {
+      "mean": -0.13987340287991318,
+      "min": -0.1656599190349144,
+      "max": -0.10478246094615384,
+      "n_shuffles": 10
+    }
+  }
+}

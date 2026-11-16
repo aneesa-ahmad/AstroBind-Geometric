@@ -1,0 +1,36 @@
+{
+  "structures": 1308,
+  "groups": 14,
+  "inputs": 41,
+  "exclusions": {
+    "all structures": 1429,
+    "after removing duplicate binding sites": 1426,
+    "after removing structures whose adsorbate is not bound to the cluster": 1362,
+    "after removing structures missing one of the three functionals for their species": 1308
+  },
+  "cross_validated": {
+    "R2": 0.8904297444297095,
+    "RMSE_K": 487.5081160651804,
+    "MAE_K": 329.1112351160714,
+    "n": 1308
+  },
+  "radicals_withheld": {
+    "R2": 0.7639999745845154,
+    "RMSE_K": 633.2986966528642,
+    "MAE_K": 472.56128647788995,
+    "n": 483
+  },
+  "radical_identity_zero_in_training": true,
+  "top_gain_input": "min_ads_surf_distance",
+  "top_gain_per_cent": 26.915588538109287,
+  "identity_share_of_gain_per_cent": 22.257122036599856,
+  "mean_abs_shap_top": {
+    "min_ads_surf_distance": 1023.0,
+    "min_hbond_distance": 328.0,
+    "n_hbonds_total": 107.0,
+    "n_hbonds_donated": 69.0,
+    "adsorbate_hcooh": 55.0
+  },
+  "bootstrap_mean_sd_K": 158.12074887842473,
+  "bootstrap_spearman": 0.41329538892992934
+}

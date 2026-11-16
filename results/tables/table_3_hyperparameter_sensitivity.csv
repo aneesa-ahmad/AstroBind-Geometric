@@ -1,0 +1,13 @@
+parameter,value,R2,RMSE_K,MAE_K,n,baseline
+max_depth,3.0,0.8874,494.1729,333.6894,1308,False
+max_depth,5.0,0.8904,487.5081,329.1112,1308,True
+max_depth,7.0,0.8849,499.762,337.0342,1308,False
+n_estimators,50.0,0.8902,487.9938,329.2261,1308,False
+n_estimators,100.0,0.8904,487.5081,329.1112,1308,True
+n_estimators,200.0,0.8902,488.098,331.0941,1308,False
+learning_rate,0.05,0.8896,489.2967,329.214,1308,False
+learning_rate,0.1,0.8904,487.5081,329.1112,1308,True
+learning_rate,0.2,0.8838,502.1049,350.1351,1308,False
+min_child_weight,1.0,0.8862,496.7861,335.1869,1308,False
+min_child_weight,3.0,0.8904,487.5081,329.1112,1308,True
+min_child_weight,5.0,0.8899,488.6345,330.0557,1308,False

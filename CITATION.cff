@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+title: AstroBind-Geometric
+message: "If you use this software, please cite both the software and the paper."
+type: software
+version: 1.0.0
+date-released: "2026-11-16"
+license: BSD-3-Clause
+repository-code: "https://github.com/aneesa-ahmad/AstroBind-Geometric"
+abstract: >-
+  Prediction of binding energy distributions for thirteen adsorbates on
+  amorphous solid water from geometric descriptors of the binding site, with
+  leave-one-cluster-out (LOCO) cross-validation, in which clusters of
+  near-identical ice geometry are held out together.
+keywords:
+  - astrochemistry
+  - interstellar ice
+  - binding energy
+  - machine learning
+  - amorphous solid water
+  - XGBoost
+authors:
+  - family-names: Ahmad
+    given-names: Aneesa
+    affiliation: "School of Physics and Astronomy, University of Leeds"
+    orcid: "https://orcid.org/0009-0005-6138-492X"
+  - family-names: Walsh
+    given-names: Catherine
+    affiliation: "School of Physics and Astronomy, University of Leeds"
+    orcid: "https://orcid.org/0000-0001-6078-786X"
+preferred-citation:
+  type: article
+  title: "AstroBind: Machine learning prediction of binding energy distributions on interstellar water ice from geometric surface descriptors"
+  year: 2026
+  journal: "arXiv e-prints"
+  url: "https://arxiv.org/abs/2608.22069"
+  authors:
+    - family-names: Ahmad
+      given-names: Aneesa
+      affiliation: "School of Physics and Astronomy, University of Leeds"
+      orcid: "https://orcid.org/0009-0005-6138-492X"
+    - family-names: Walsh
+      given-names: Catherine
+      affiliation: "School of Physics and Astronomy, University of Leeds"
+      orcid: "https://orcid.org/0000-0001-6078-786X"
+references:
+  - type: data
+    title: 'Dataset for "AstroBind: Machine learning prediction of binding energy distributions on interstellar water ice from geometric surface descriptors"'
+    doi: "10.5281/zenodo.24284769"
+    year: 2026
+    authors:
+      - family-names: Ahmad
+        given-names: Aneesa
+        orcid: "https://orcid.org/0009-0005-6138-492X"
+      - family-names: Walsh
+        given-names: Catherine
+        orcid: "https://orcid.org/0000-0001-6078-786X"

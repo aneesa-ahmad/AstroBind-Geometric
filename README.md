@@ -1,0 +1,139 @@
+<p align="center">
+  <img src="docs/astrobind_logo.png" alt="AstroBind logo" width="480">
+</p>
+
+# AstroBind-Geometric
+
+This repository holds the code for a machine-learning model that tests how far the geometry of
+a binding site alone determines how strongly a molecule binds to interstellar water ice. The
+geometries the model reads come from density functional theory.
+
+A gradient-boosted regression model is trained on 1,308 adsorbate-cluster structures using 41
+inputs: 27 geometric descriptors, one binary indicator and 13 species-identity columns. Every
+result comes from leave-one-cluster-out (LOCO) cross-validation, in which clusters of
+near-identical ice geometry are held out together, giving a pooled coefficient of determination
+of 0.890 and a mean absolute error of 329 K.
+
+## The paper
+
+This repository accompanies:
+
+> Ahmad, A. and Walsh, C., *AstroBind: Machine learning prediction of binding energy
+> distributions on interstellar water ice from geometric surface descriptors*, in revision at
+> The Astrophysical Journal, arXiv:2608.22069.
+
+The results in this release match the revised manuscript and supersede those in arXiv v1.
+
+## Installation
+
+```
+conda env create -f environment.yml
+conda activate astrobind-geometric
+```
+
+or, in an existing Python 3.9 environment:
+
+```
+pip install -r requirements.txt
+```
+
+Both environments pin jupyter, so the notebooks run in either.
+
+## Reproducing the paper
+
+```
+python3 scripts/run_all.py
+```
+
+This assigns every structure to its cross-validation fold, builds the target, runs the
+cross-validation and ablations, writes the figures and tables, assembles the data files, and
+simulates the desorption spectra. It takes about four minutes on a laptop, most of it in
+the cross-validation of `03_evaluate.py`.
+
+## Layout
+
+```
+data/                 structures, per-functional energies, zero-point corrections, input definitions
+deposit/              the data files released alongside this code, CC BY 4.0
+figures/              Figures 1 to 7
+notebooks/            three notebooks covering the folds and target, the results, and the desorption spectra
+overleaf_figures/     the same figures under the file names the manuscript uses
+results/              result tables and the trained model
+scripts/              the pipeline, in order, with run_all.py as the entry point
+src/astrobind/        the package: geometry, groups, target, descriptors, models, evaluation, figures, desorption
+```
+
+## What produces what
+
+| output | produced by |
+|---|---|
+| Figure 1, cross-validated predictions against DFT | `scripts/04_figures_and_tables.py` |
+| Figure 2, per-species accuracy and radical withholding | `scripts/04_figures_and_tables.py` |
+| Figure 3, predicted and DFT binding-energy distributions | `scripts/04_figures_and_tables.py` |
+| Figure 4, SHAP summary | `scripts/04_figures_and_tables.py` |
+| Figure 5, gain importance | `scripts/04_figures_and_tables.py` |
+| Figure 6, input correlation matrix | `scripts/04_figures_and_tables.py` |
+| Figure 7, simulated desorption spectra (Appendix B) | `scripts/07_tpd.py` |
+| Table 1, summary statistics and performance | `scripts/06_manuscript_numbers.py` |
+| Table 2, input definitions | `scripts/04_figures_and_tables.py`, from `data/input_definitions.csv` |
+| Table 3, hyperparameter sensitivity | `scripts/04_figures_and_tables.py` |
+| Tables 4 to 7 | `scripts/04_figures_and_tables.py`, from the results of `scripts/03_evaluate.py` |
+| descriptors regenerated from the structures | `scripts/00_regenerate_descriptors.py` |
+| fold assignment | `scripts/01_assign_groups.py` |
+| target construction | `scripts/02_build_target.py` |
+| numbers quoted in the text | `scripts/06_manuscript_numbers.py` |
+
+`scripts/verify_deposit.py` is a check rather than a step of the pipeline: it rebuilds all 1,308
+model inputs and the target from the deposited data and the published structures and compares
+them with what the pipeline builds.
+
+## Reproducibility
+
+Every model is seeded, and a run from a clean clone reproduces every table, figure
+and data file byte for byte when the environment is the same. Across environments
+every cross-validated prediction of the model is identical, and so is every number
+in the abstract and in Tables 1, 2, 3, 5, 6 and 7.
+
+The baseline comparison of Table 4 is the exception. Between a conda environment,
+which links MKL, and a pip environment, which links OpenBLAS, the linear regression
+moves from an R2 of 0.870 and a mean absolute error of 381 K to 0.871 and 376 K, and
+the random forest and gradient boosting rows move in the third decimal place of R2.
+The baselines are fitted with the thirteen collinear species columns, so the
+least-squares problem behind the linear model is rank deficient and its solution
+depends on the library. The values reported in the paper are those of the conda
+environment in `environment.yml`.
+
+## Cross-validation
+
+Cross-validation holds out one cluster at a time, and clusters of near-identical ice geometry are
+held out together, giving 14 folds. Each structure is assigned to its fold by aligning its twelve
+water oxygens with reference cluster geometries; the cluster label from the file name is kept as
+`file_label`.
+
+## Data
+
+The binding energies derive from the dataset of Ahmad et al. (2026), ApJ, 1006, 225, which covers
+15 ASW12 clusters. The 894 geometries in that dataset record (doi:10.5281/zenodo.20764134, CC BY
+4.0) and the 535 in the data record for this work (doi:10.5281/zenodo.24284769) together cover
+all 1,429 structures, and the repository reproduces from both together rather than from either
+alone. The binding energies here agree with those in the dataset record to the precision given
+there.
+
+`deposit/README.md` describes every deposited file, its columns and its units.
+
+## Citing
+
+Please cite the paper, the software and the data:
+
+- Ahmad, A. and Walsh, C. (2026), arXiv:2608.22069
+- Ahmad, A. and Walsh, C. (2026), *AstroBind-Geometric*, version 1.0.0, Zenodo
+- Ahmad, A. and Walsh, C. (2026), *Dataset for "AstroBind: Machine learning prediction of
+  binding energy distributions on interstellar water ice from geometric surface descriptors"*,
+  version 1.0.0, doi:10.5281/zenodo.24284769
+
+Machine-readable metadata is in `CITATION.cff`.
+
+## Licences
+
+The code is released under the BSD 3-Clause licence (`LICENSE`). Everything in `deposit/`, the
+data released with this work, is under Creative Commons Attribution 4.0 (`deposit/LICENSE`).

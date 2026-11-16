@@ -1,0 +1,32 @@
+{
+  "species": "ch3oh",
+  "sites": 141,
+  "sites_below_threshold": {
+    "DFT": 0,
+    "ML": 0,
+    "threshold_kJ_per_mol": 2.0,
+    "threshold_K": 239.01
+  },
+  "peak_temperatures": {
+    "redhead": {
+      "DFT_peak_K": 90.73214642928586,
+      "ML_peak_K": 94.7619523904781,
+      "difference_K": 4.029805961192238
+    },
+    "tst": {
+      "DFT_peak_K": 69.55591118223644,
+      "ML_peak_K": 72.79555911182237,
+      "difference_K": 3.239647929585928
+    }
+  },
+  "sites_per_species_per_group": {
+    "count": 138.0,
+    "mean": 9.5,
+    "std": 3.8,
+    "min": 1.0,
+    "25%": 8.0,
+    "50%": 9.0,
+    "75%": 11.0,
+    "max": 24.0
+  }
+}
