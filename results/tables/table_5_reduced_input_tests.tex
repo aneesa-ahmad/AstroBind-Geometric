@@ -1,12 +1,12 @@
 \begin{tabular}{lrrrrr}
 \toprule
 {} &    R2 &  RMSE\_K &   MAE\_K &     n &  n\_inputs \\
-variant                                 &       &         &         &       &           \\
+variant                                     &       &         &         &       &           \\
 \midrule
-a species identity only                 & 0.712 & 791.120 & 532.197 &  1308 &        13 \\
-b geometry only                         & 0.874 & 522.445 & 359.750 &  1308 &        28 \\
-c full model                            & 0.890 & 487.508 & 329.111 &  1308 &        41 \\
-d full model without H-bond descriptors & 0.882 & 506.041 & 340.605 &  1308 &        33 \\
-e geometry only without atom counts     & 0.869 & 533.768 & 380.714 &  1308 &        26 \\
+Species identity only                       & 0.712 & 791.120 & 532.197 &  1308 &        13 \\
+All except species identity                 & 0.874 & 522.445 & 359.750 &  1308 &        28 \\
+All except species identity and atom counts & 0.869 & 533.768 & 380.714 &  1308 &        26 \\
+All except H-bond descriptors               & 0.882 & 506.041 & 340.605 &  1308 &        33 \\
+All inputs (full model)                     & 0.890 & 487.508 & 329.111 &  1308 &        41 \\
 \bottomrule
 \end{tabular}

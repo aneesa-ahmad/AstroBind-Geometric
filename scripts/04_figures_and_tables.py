@@ -56,6 +56,16 @@ MANUSCRIPT_NAMES = {
 # Constant for every structure: the ice model is twelve water molecules throughout.
 CONSTANT_INPUTS = ["n_atoms_surface"]
 
+# Table 5 of the manuscript, in its wording and its order. The keys are the
+# variant names of results/ablation.csv, which 03_evaluate.py writes.
+REDUCED_INPUT_LABELS = {
+    "a species identity only": "Species identity only",
+    "b geometry only": "All except species identity",
+    "e geometry only without atom counts": "All except species identity and atom counts",
+    "d full model without H-bond descriptors": "All except H-bond descriptors",
+    "c full model": "All inputs (full model)",
+}
+
 
 def save_table(frame, number, name):
     TABLES.mkdir(parents=True, exist_ok=True)
@@ -206,8 +216,14 @@ def main():
         4,
         "model_comparison",
     )
+    ablation = pd.read_csv(ROOT / "results" / "ablation.csv", index_col=0)
+    unknown = [v for v in REDUCED_INPUT_LABELS if v not in ablation.index]
+    if unknown:
+        raise SystemExit(f"results/ablation.csv has no row for {unknown}")
     save_table(
-        pd.read_csv(ROOT / "results" / "ablation.csv", index_col=0).round(4),
+        ablation.loc[list(REDUCED_INPUT_LABELS)]
+        .rename(index=REDUCED_INPUT_LABELS)
+        .round(4),
         5,
         "reduced_input_tests",
     )
