@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 from matplotlib import pyplot as plt
-from matplotlib.patches import Patch
+from matplotlib.patches import Patch, Rectangle
 from matplotlib.ticker import AutoMinorLocator, FixedLocator
 from scipy.stats import gaussian_kde
 
@@ -43,7 +43,16 @@ CATEGORY_COLOURS = {
     "Species identity": "#66C2A5",
 }
 
-RADICAL_COLOUR = "#F4A582"
+# The two series of the withholding, distribution and desorption figures.
+RADICAL_COLOUR = "#57A8A4"
+ML_COLOUR = "#4D9995"
+# The distributions figure pairs the DFT series with an amber, which is far
+# enough from the teal in hue that the two overlapping histograms never blend.
+DFT_COLOUR = "#E3A857"
+# The curves and the mean lines are too thin to read in the fill colours, so each
+# takes a darker version of its own series colour.
+DFT_LINE = "#9A6B1E"
+ML_LINE = "#1E5B5A"
 
 # Font sizes of the submitted distribution figure.
 FS = 15
@@ -65,7 +74,7 @@ DISPLAY_ORDER = [
     "c2h2",
     "ch3",
 ]
-NON_RADICAL_COLOUR = "#6495ED"
+NON_RADICAL_COLOUR = "#C9E0E9"
 
 
 def apply_style():
@@ -112,9 +121,9 @@ def _ticks(ax, axis="x", labelsize=13):
         axis=axis,
         which="major",
         direction="out",
-        length=6,
-        width=0.7,
-        color="0.3",
+        length=7,
+        width=1.1,
+        color="black",
         labelsize=labelsize,
         **side,
     )
@@ -122,9 +131,9 @@ def _ticks(ax, axis="x", labelsize=13):
         axis=axis,
         which="minor",
         direction="out",
-        length=3,
-        width=0.5,
-        color="0.4",
+        length=3.5,
+        width=0.8,
+        color="black",
         **side,
     )
 
@@ -207,7 +216,7 @@ def figure_per_species_and_withholding(per_species_table, withholding, path):
             va="center",
             fontsize=AXIS_FS + 2,
         )
-    ax_a.set_xlabel(r"$R^2$ (pooled leave-one-group-out)", fontsize=AXIS_FS + 2)
+    ax_a.set_xlabel(r"$R^2$ (pooled LOCO)", fontsize=AXIS_FS + 2)
     ax_a.set_xlim(-0.05, 1.0)
     ax_a.legend(
         handles=[
@@ -225,7 +234,7 @@ def figure_per_species_and_withholding(per_species_table, withholding, path):
     )
     ax_a.set_title("(a)", fontsize=AXIS_FS, loc="left", fontweight="bold")
     _frame(ax_a)
-    _ticks(ax_a, "x")
+    _ticks(ax_a, "x", labelsize=AXIS_FS)
     ax_a.tick_params(axis="y", which="major", labelsize=AXIS_FS)
 
     positions = np.arange(len(panel_b))
@@ -272,7 +281,7 @@ def figure_per_species_and_withholding(per_species_table, withholding, path):
     ax_b.legend(fontsize=FS, loc="lower right", framealpha=0.9)
     ax_b.set_title("(b)", fontsize=AXIS_FS, loc="left", fontweight="bold")
     _frame(ax_b)
-    _ticks(ax_b, "x")
+    _ticks(ax_b, "x", labelsize=AXIS_FS)
     fig.tight_layout()
     fig.savefig(path)
     plt.close(fig)
@@ -309,8 +318,8 @@ def figure_distributions(predictions, path):
             ax.hist(
                 actual,
                 bins=bins,
-                alpha=0.5,
-                color="steelblue",
+                alpha=0.55,
+                color=DFT_COLOUR,
                 edgecolor="black",
                 lw=0.5,
                 label="DFT",
@@ -318,8 +327,8 @@ def figure_distributions(predictions, path):
             ax.hist(
                 predicted,
                 bins=bins,
-                alpha=0.5,
-                color="darkorange",
+                alpha=0.55,
+                color=ML_COLOUR,
                 edgecolor="black",
                 lw=0.5,
                 label="ML",
@@ -328,20 +337,19 @@ def figure_distributions(predictions, path):
                 grid = np.linspace(bins[0], bins[-1], 200)
                 scale = len(actual) * (bins[1] - bins[0])
                 ax.plot(
-                    grid, gaussian_kde(actual)(grid) * scale, color="steelblue", lw=2
+                    grid, gaussian_kde(actual)(grid) * scale, color=DFT_LINE, lw=2.5
                 )
                 ax.plot(
                     grid,
                     gaussian_kde(predicted)(grid) * scale,
-                    color="darkorange",
-                    lw=2,
+                    color=ML_LINE,
+                    lw=2.5,
                 )
-            ax.axvline(actual.mean(), color="steelblue", ls="--", lw=2)
-            ax.axvline(predicted.mean(), color="darkorange", ls="--", lw=2)
+            ax.axvline(actual.mean(), color=DFT_LINE, ls="--", lw=2.5)
+            ax.axvline(predicted.mean(), color=ML_LINE, ls="--", lw=2.5)
 
-            tag = " (radical)" if species in RADICALS else ""
             ax.set_title(
-                f"{SPECIES_LATEX[species]}{tag} (n={len(actual)})",
+                SPECIES_LATEX[species],
                 fontweight="bold",
                 fontsize=AXIS_FS,
                 color="black",
@@ -354,35 +362,108 @@ def figure_distributions(predictions, path):
                 axis="both",
                 which="major",
                 direction="out",
-                length=6,
-                width=1.0,
+                length=7,
+                width=1.1,
+                color="black",
                 labelsize=AXIS_FS,
+                bottom=True,
+                left=True,
+                top=False,
+                right=False,
             )
             ax.tick_params(
-                axis="both", which="minor", direction="out", length=3.5, width=0.8
+                axis="both",
+                which="minor",
+                direction="out",
+                length=3.5,
+                width=0.8,
+                color="black",
+                bottom=True,
+                left=True,
+                top=False,
+                right=False,
             )
             ax.grid(False)
+            for spine in ax.spines.values():
+                spine.set_visible(True)
+                spine.set_color("0.25")
+                spine.set_linewidth(1.3)
+            # Black text with a colour key, so the numbers stay readable whatever
+            # the series colours are. The statistics sit flush with the panel
+            # edges, left for DFT and right for ML.
+            # sigma is the sample standard deviation (ddof=1), the convention of
+            # Table 1, so the panels and the table quote the same numbers.
+            ax.add_patch(
+                Rectangle(
+                    (0.03, 0.905),
+                    0.075,
+                    0.065,
+                    transform=ax.transAxes,
+                    facecolor=DFT_COLOUR,
+                    edgecolor="black",
+                    lw=0.8,
+                    zorder=5,
+                )
+            )
             ax.text(
-                0.03,
-                0.97,
-                f"DFT\n$\\mu$={actual.mean():.0f} K\n$\\sigma$={actual.std():.0f} K",
+                0.125,
+                0.975,
+                "DFT",
                 transform=ax.transAxes,
                 va="top",
                 ha="left",
                 fontsize=FS + 3,
-                color="steelblue",
+                color="black",
                 fontweight="bold",
+                zorder=5,
             )
             ax.text(
-                0.97,
-                0.97,
-                f"ML\n$\\mu$={predicted.mean():.0f} K\n$\\sigma$={predicted.std():.0f} K",
+                0.03,
+                0.885,
+                f"$\\mu$={actual.mean():.0f} K\n$\\sigma$={actual.std(ddof=1):.0f} K",
+                transform=ax.transAxes,
+                va="top",
+                ha="left",
+                fontsize=FS + 3,
+                color="black",
+                fontweight="bold",
+                zorder=5,
+            )
+            ax.add_patch(
+                Rectangle(
+                    (0.895, 0.905),
+                    0.075,
+                    0.065,
+                    transform=ax.transAxes,
+                    facecolor=ML_COLOUR,
+                    edgecolor="black",
+                    lw=0.8,
+                    zorder=5,
+                )
+            )
+            ax.text(
+                0.87,
+                0.975,
+                "ML",
                 transform=ax.transAxes,
                 va="top",
                 ha="right",
                 fontsize=FS + 3,
-                color="darkorange",
+                color="black",
                 fontweight="bold",
+                zorder=5,
+            )
+            ax.text(
+                0.97,
+                0.885,
+                f"$\\mu$={predicted.mean():.0f} K\n$\\sigma$={predicted.std(ddof=1):.0f} K",
+                transform=ax.transAxes,
+                va="top",
+                ha="right",
+                fontsize=FS + 3,
+                color="black",
+                fontweight="bold",
+                zorder=5,
             )
 
         # No legend: each panel is already labelled DFT and ML in the annotations.
@@ -553,8 +634,11 @@ def figure_tpd(curves, path):
             ax.set_title(title, fontsize=12)
             ax.legend(fontsize=10, framealpha=0.9)
             ax.grid(False)
-            ax.xaxis.set_minor_locator(AutoMinorLocator(2))
+            # Five subdivisions puts a minor tick every 10 K between the labels.
+            ax.xaxis.set_minor_locator(AutoMinorLocator(5))
             ax.yaxis.set_minor_locator(AutoMinorLocator(2))
+            # The whitegrid style switches tick marks off, so they are asked for
+            # explicitly here.
             ax.tick_params(
                 axis="both",
                 which="major",
@@ -563,6 +647,10 @@ def figure_tpd(curves, path):
                 width=1.0,
                 color="black",
                 labelsize=12,
+                bottom=True,
+                left=True,
+                top=False,
+                right=False,
             )
             ax.tick_params(
                 axis="both",
@@ -571,6 +659,10 @@ def figure_tpd(curves, path):
                 length=3.5,
                 width=0.8,
                 color="black",
+                bottom=True,
+                left=True,
+                top=False,
+                right=False,
             )
             for spine in ax.spines.values():
                 spine.set_visible(True)

@@ -1,6 +1,6 @@
 """Simulated temperature-programmed desorption of CH3OH (Appendix B).
 
-Produces figures/figure_7_tpd.png, a copy in overleaf_figures/ under the name the
+Produces figures/figure_8_tpd.png, a copy in overleaf_figures/ under the name the
 manuscript uses, and results/tpd_ch3oh.json.
 """
 
@@ -23,7 +23,7 @@ from astrobind.evaluation import TARGET, leave_one_group_out
 
 KCAL_TO_KJ = 4.184
 SPECIES = "ch3oh"
-FIGURE = ROOT / "figures" / "figure_7_tpd.png"
+FIGURE = ROOT / "figures" / "figure_8_tpd.png"
 MANUSCRIPT_NAME = "nb08_tpd_ch3oh_tst_comparison.png"
 
 

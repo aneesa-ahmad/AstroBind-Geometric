@@ -1,8 +1,9 @@
 """Regenerate every figure and table in the paper.
 
-Figures 1 to 6 are written to figures/ and copied to overleaf_figures/ under the
-file names the manuscript uses. Tables 2 to 7 are written to results/tables/.
-Every result comes from leave-one-group-out cross-validation. Figure 7, the
+Figures 2 to 7 are written to figures/ and copied to overleaf_figures/ under the
+file names the manuscript uses. Tables 2 to 8 are written to results/tables/.
+Every result comes from leave-one-group-out cross-validation. Figure 1 of the
+paper is the workflow schematic, which this code does not draw. Figure 8, the
 desorption simulation of Appendix B, is produced by scripts/07_tpd.py, and
 Table 1 by scripts/06_manuscript_numbers.py.
 """
@@ -44,12 +45,12 @@ TABLES = ROOT / "results" / "tables"
 
 # The file names the manuscript already uses.
 MANUSCRIPT_NAMES = {
-    "figure_1_cross_validated_scatter.png": "nb09_loco_cv_scatter_by_adsorbate.png",
-    "figure_2_per_species_and_withholding.png": "fig4_loco_and_withholding.png",
-    "figure_3_distributions.png": "nb05_be_distributions_test.png",
-    "figure_4_shap.png": "nb11_shap_beeswarm_global.png",
-    "figure_5_importance.png": "nb04_feature_importance_all.png",
-    "figure_6_correlation.png": "nb10_correlation_heatmap.png",
+    "figure_2_cross_validated_scatter.png": "nb09_loco_cv_scatter_by_adsorbate.png",
+    "figure_3_per_species_and_withholding.png": "fig4_loco_and_withholding.png",
+    "figure_4_distributions.png": "nb05_be_distributions_test.png",
+    "figure_5_shap.png": "nb11_shap_beeswarm_global.png",
+    "figure_6_importance.png": "nb04_feature_importance_all.png",
+    "figure_7_correlation.png": "nb10_correlation_heatmap.png",
 }
 
 # Constant for every structure: the ice model is twelve water molecules throughout.
@@ -95,7 +96,7 @@ def main():
     fig.apply_style()
     for folder in (FIGURES, OVERLEAF, TABLES):
         folder.mkdir(parents=True, exist_ok=True)
-    # Only the figures this script regenerates are cleared; Figure 7 is produced
+    # Only the figures this script regenerates are cleared; Figure 8 is produced
     # by 07_tpd.py and must survive a rerun of this one.
     for name in MANUSCRIPT_NAMES:
         (FIGURES / name).unlink(missing_ok=True)
@@ -113,7 +114,7 @@ def main():
     pooled = metrics(loco[TARGET], loco.predicted_kcal)
     fig.figure_cross_validated_scatter(
         loco,
-        FIGURES / "figure_1_cross_validated_scatter.png",
+        FIGURES / "figure_2_cross_validated_scatter.png",
         pooled["R2"],
         pooled["RMSE_K"],
         pooled["MAE_K"],
@@ -126,9 +127,9 @@ def main():
         }
     )
     fig.figure_per_species_and_withholding(
-        species_table, comparison, FIGURES / "figure_2_per_species_and_withholding.png"
+        species_table, comparison, FIGURES / "figure_3_per_species_and_withholding.png"
     )
-    fig.figure_distributions(loco, FIGURES / "figure_3_distributions.png")
+    fig.figure_distributions(loco, FIGURES / "figure_4_distributions.png")
 
     # SHAP. The model is fitted on a target that is negative for a bound
     # structure, so the sign is flipped on conversion to kelvin: a positive SHAP
@@ -146,7 +147,7 @@ def main():
     ]
     keep = [columns.index(c) for c in geometric]
     fig.figure_shap(
-        shap_values[:, keep], scaled[geometric], labels, FIGURES / "figure_4_shap.png"
+        shap_values[:, keep], scaled[geometric], labels, FIGURES / "figure_5_shap.png"
     )
 
     gains = model.get_booster().get_score(importance_type="gain")
@@ -155,7 +156,7 @@ def main():
         ascending=False
     )
     fig.figure_importance(
-        importance, labels, categories, FIGURES / "figure_5_importance.png"
+        importance, labels, categories, FIGURES / "figure_6_importance.png"
     )
 
     continuous = [
@@ -164,7 +165,7 @@ def main():
         if not c.startswith("adsorbate_") and c not in CONSTANT_INPUTS
     ]
     corr = fig.figure_correlation(
-        table, continuous, labels, FIGURES / "figure_6_correlation.png"
+        table, continuous, labels, FIGURES / "figure_7_correlation.png"
     )
 
     for source, name in MANUSCRIPT_NAMES.items():
@@ -205,12 +206,17 @@ def main():
         4,
         "model_comparison",
     )
-    save_table(group_table.round(3), 5, "cross_validation_by_group")
+    save_table(
+        pd.read_csv(ROOT / "results" / "ablation.csv", index_col=0).round(4),
+        5,
+        "reduced_input_tests",
+    )
+    save_table(group_table.round(3), 6, "cross_validation_by_group")
     save_table(
         pd.read_csv(ROOT / "results" / "learning_curve.csv")
         .set_index("n_groups")
         .round(3),
-        6,
+        7,
         "learning_curve",
     )
 
@@ -229,7 +235,7 @@ def main():
             }
         )
     save_table(
-        pd.DataFrame(rows).set_index("quintile").round(2), 7, "uncertainty_calibration"
+        pd.DataFrame(rows).set_index("quintile").round(2), 8, "uncertainty_calibration"
     )
     rho, _ = spearmanr(boot.ensemble_sd_K, boot.abs_error_K)
 

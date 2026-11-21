@@ -7,7 +7,7 @@ date-released: "2026-11-16"
 license: BSD-3-Clause
 repository-code: "https://github.com/aneesa-ahmad/AstroBind-Geometric"
 abstract: >-
-  Prediction of binding energy distributions for thirteen adsorbates on
+  Prediction of binding energy distributions for 13 species on
   amorphous solid water from geometric descriptors of the binding site, with
   leave-one-cluster-out (LOCO) cross-validation, in which clusters of
   near-identical ice geometry are held out together.

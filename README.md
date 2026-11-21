@@ -45,7 +45,7 @@ Both environments pin jupyter, so the notebooks run in either.
 python3 scripts/run_all.py
 ```
 
-This assigns every structure to its cross-validation fold, builds the target, runs the
+This assigns every structure to its cross-validation held-out set, builds the target, runs the
 cross-validation and ablations, writes the figures and tables, assembles the data files, and
 simulates the desorption spectra. It takes about four minutes on a laptop, most of it in
 the cross-validation of `03_evaluate.py`.
@@ -55,8 +55,8 @@ the cross-validation of `03_evaluate.py`.
 ```
 data/                 structures, per-functional energies, zero-point corrections, input definitions
 deposit/              the data files released alongside this code, CC BY 4.0
-figures/              Figures 1 to 7
-notebooks/            three notebooks covering the folds and target, the results, and the desorption spectra
+figures/              the seven figures the code draws, named figure_2 to figure_8
+notebooks/            three notebooks covering the held-out sets and target, the results, and the desorption spectra
 overleaf_figures/     the same figures under the file names the manuscript uses
 results/              result tables and the trained model
 scripts/              the pipeline, in order, with run_all.py as the entry point
@@ -65,21 +65,35 @@ src/astrobind/        the package: geometry, groups, target, descriptors, models
 
 ## What produces what
 
-| output | produced by |
+Figure 1 of the paper is a workflow diagram, drawn by hand rather than produced by this
+code. The appendix figures and tables are described by appendix and content, because
+their numbers depend on the typesetting of the final version.
+
+| figure | produced by |
 |---|---|
-| Figure 1, cross-validated predictions against DFT | `scripts/04_figures_and_tables.py` |
-| Figure 2, per-species accuracy and radical withholding | `scripts/04_figures_and_tables.py` |
-| Figure 3, predicted and DFT binding-energy distributions | `scripts/04_figures_and_tables.py` |
-| Figure 4, SHAP summary | `scripts/04_figures_and_tables.py` |
-| Figure 5, gain importance | `scripts/04_figures_and_tables.py` |
-| Figure 6, input correlation matrix | `scripts/04_figures_and_tables.py` |
-| Figure 7, simulated desorption spectra (Appendix B) | `scripts/07_tpd.py` |
+| Figure 2, cross-validated predictions against DFT | `scripts/04_figures_and_tables.py` |
+| Figure 3, per-species accuracy and radical withholding | `scripts/04_figures_and_tables.py` |
+| Figure 4, predicted and DFT binding-energy distributions | `scripts/04_figures_and_tables.py` |
+| Figure 5, SHAP summary | `scripts/04_figures_and_tables.py` |
+| Appendix A, gain importance | `scripts/04_figures_and_tables.py` |
+| Appendix A, input correlation matrix | `scripts/04_figures_and_tables.py` |
+| Appendix B, simulated desorption spectra | `scripts/07_tpd.py` |
+
+| table | produced by |
+|---|---|
 | Table 1, summary statistics and performance | `scripts/06_manuscript_numbers.py` |
-| Table 2, input definitions | `scripts/04_figures_and_tables.py`, from `data/input_definitions.csv` |
-| Table 3, hyperparameter sensitivity | `scripts/04_figures_and_tables.py` |
-| Tables 4 to 7 | `scripts/04_figures_and_tables.py`, from the results of `scripts/03_evaluate.py` |
+| Appendix A, input definitions | `scripts/04_figures_and_tables.py`, from `data/input_definitions.csv` |
+| Appendix A, hyperparameter sensitivity | `scripts/04_figures_and_tables.py` |
+| Appendix A, comparison with other machine-learning methods | `scripts/04_figures_and_tables.py`, from the results of `scripts/03_evaluate.py` |
+| Appendix A, reduced-input tests | `scripts/04_figures_and_tables.py`, from the results of `scripts/03_evaluate.py` |
+| Appendix A, cross-validation by held-out set | `scripts/04_figures_and_tables.py`, from the results of `scripts/03_evaluate.py` |
+| Appendix A, training-set size | `scripts/04_figures_and_tables.py`, from the results of `scripts/03_evaluate.py` |
+| Appendix A, uncertainty calibration | `scripts/04_figures_and_tables.py`, from the results of `scripts/03_evaluate.py` |
+
+| other output | produced by |
+|---|---|
 | descriptors regenerated from the structures | `scripts/00_regenerate_descriptors.py` |
-| fold assignment | `scripts/01_assign_groups.py` |
+| held-out set assignment | `scripts/01_assign_groups.py` |
 | target construction | `scripts/02_build_target.py` |
 | numbers quoted in the text | `scripts/06_manuscript_numbers.py` |
 
@@ -90,14 +104,19 @@ them with what the pipeline builds.
 ## Reproducibility
 
 Every model is seeded, and a run from a clean clone reproduces every table, figure
-and data file byte for byte when the environment is the same. Across environments
-every cross-validated prediction of the model is identical, and so is every number
-in the abstract and in Tables 1, 2, 3, 5, 6 and 7.
+and data file byte for byte when the environment is the same. Between the two pinned
+environments (the conda environment in `environment.yml` and the pip environment in
+`requirements.txt`) every cross-validated prediction of the model is identical, and so
+is every number in the abstract, in Table 1 and in the appendix tables of input
+definitions, hyperparameter sensitivity, cross-validation by held-out set, training-set
+size and uncertainty calibration. Other library versions are not pinned, and can give
+slightly different predictions.
 
-The baseline comparison of Table 4 is the exception. Between a conda environment,
-which links MKL, and a pip environment, which links OpenBLAS, the linear regression
-moves from an R2 of 0.870 and a mean absolute error of 381 K to 0.871 and 376 K, and
-the random forest and gradient boosting rows move in the third decimal place of R2.
+The comparison with other machine-learning methods (Appendix A) is the exception.
+Between a conda environment, which links MKL, and a pip environment, which links
+OpenBLAS, the linear regression moves from an R2 of 0.870 and a mean absolute error of
+381 K to 0.871 and 376 K, and the random forest and gradient boosting rows move in the
+third decimal place of R2.
 The baselines are fitted with the thirteen collinear species columns, so the
 least-squares problem behind the linear model is rank deficient and its solution
 depends on the library. The values reported in the paper are those of the conda
@@ -106,8 +125,8 @@ environment in `environment.yml`.
 ## Cross-validation
 
 Cross-validation holds out one cluster at a time, and clusters of near-identical ice geometry are
-held out together, giving 14 folds. Each structure is assigned to its fold by aligning its twelve
-water oxygens with reference cluster geometries; the cluster label from the file name is kept as
+held out together, giving 14 held-out sets. Each structure is assigned to its set by aligning
+its twelve water oxygens with reference cluster geometries; the cluster label from the file name is kept as
 `file_label`.
 
 ## Data

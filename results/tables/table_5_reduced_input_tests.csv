@@ -1,0 +1,6 @@
+variant,R2,RMSE_K,MAE_K,n,n_inputs
+a species identity only,0.7115,791.12,532.1975,1308,13
+b geometry only,0.8742,522.4449,359.7504,1308,28
+c full model,0.8904,487.5081,329.1112,1308,41
+d full model without H-bond descriptors,0.8819,506.0409,340.6047,1308,33
+e geometry only without atom counts,0.8686,533.7681,380.7137,1308,26
