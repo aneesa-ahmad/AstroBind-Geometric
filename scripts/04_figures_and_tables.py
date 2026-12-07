@@ -1,4 +1,4 @@
-"""Regenerate every figure and table in the paper.
+"""Regenerate the results figures and tables of the paper.
 
 Figures 2 to 7 are written to figures/ and copied to overleaf_figures/ under the
 file names the manuscript uses. Tables 2 to 8 are written to results/tables/.
