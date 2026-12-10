@@ -113,11 +113,13 @@ Please cite the paper, the software and both datasets:
   binding energy distributions on interstellar water ice from geometric surface descriptors"*,
   doi:10.5281/zenodo.24284769
 - Ahmad, A., Walsh, C., Vogt-Geisse, S., Silva Vera, G. and Sainsbury-Martinez, F. (2026),
-  doi:10.5281/zenodo.20764134
+  *Binding energy distributions and associated optimised structures for binding of
+  methanol-related species to water ice clusters*, doi:10.5281/zenodo.20764134
 
 Machine-readable metadata is in `CITATION.cff`.
 
 ## Licences
 
-The code is released under the BSD 3-Clause licence (`LICENSE`). Everything in `deposit/`, the
-data released with this work, is under Creative Commons Attribution 4.0 (`deposit/LICENSE`).
+The code is released under the BSD 3-Clause licence (`LICENSE`). The data in `data/` and
+`deposit/` are under Creative Commons Attribution 4.0 (`deposit/LICENSE`); the structures from
+the dataset of Ahmad et al. (2026) keep that record's CC BY 4.0 licence.
