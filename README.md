@@ -83,37 +83,11 @@ src/astrobind/        the package: geometry, groups, target, descriptors, models
 
 ## What produces what
 
-Figure 1 of the paper is a workflow diagram, drawn by hand rather than produced by this
-code. The appendix figures and tables are described by appendix and content, because
-their numbers depend on the typesetting of the final version.
+Figure 1 of the paper is a workflow diagram, drawn by hand rather than produced by this code.
 
-| figure | produced by |
-|---|---|
-| Figure 2, cross-validated predictions against DFT | `scripts/04_figures_and_tables.py` |
-| Figure 3, per-species accuracy and radical withholding | `scripts/04_figures_and_tables.py` |
-| Figure 4, predicted and DFT binding-energy distributions | `scripts/04_figures_and_tables.py` |
-| Figure 5, SHAP summary | `scripts/04_figures_and_tables.py` |
-| Appendix A, gain importance | `scripts/04_figures_and_tables.py` |
-| Appendix A, input correlation matrix | `scripts/04_figures_and_tables.py` |
-| Appendix B, simulated desorption spectra | `scripts/07_tpd.py` |
-
-| table | produced by |
-|---|---|
-| Table 1, summary statistics and performance | `scripts/06_manuscript_numbers.py` |
-| Appendix A, input definitions | `scripts/04_figures_and_tables.py`, from `data/input_definitions.csv` |
-| Appendix A, hyperparameter sensitivity | `scripts/04_figures_and_tables.py` |
-| Appendix A, comparison with other machine-learning methods | `scripts/04_figures_and_tables.py`, from the results of `scripts/03_evaluate.py` |
-| Appendix A, reduced-input tests | `scripts/04_figures_and_tables.py`, from the results of `scripts/03_evaluate.py` |
-| Appendix A, cross-validation by held-out set | `scripts/04_figures_and_tables.py`, from the results of `scripts/03_evaluate.py` |
-| Appendix A, training-set size | `scripts/04_figures_and_tables.py`, from the results of `scripts/03_evaluate.py` |
-| Appendix A, uncertainty calibration | `scripts/04_figures_and_tables.py`, from the results of `scripts/03_evaluate.py` |
-
-| other output | produced by |
-|---|---|
-| descriptors regenerated from the structures | `scripts/00_regenerate_descriptors.py` |
-| held-out set assignment | `scripts/01_assign_groups.py` |
-| target construction | `scripts/02_build_target.py` |
-| numbers quoted in the text | `scripts/06_manuscript_numbers.py` |
+- Figures 2 to 7 and Tables 2 to 8 come from `scripts/04_figures_and_tables.py`.
+- Figure 8 comes from `scripts/07_tpd.py`.
+- Table 1 and the numbers quoted in the text come from `scripts/06_manuscript_numbers.py`.
 
 `scripts/verify_deposit.py` is a check rather than a step of the pipeline: it rebuilds all 1,308
 model inputs and the target from the deposited data and the published structures and compares
