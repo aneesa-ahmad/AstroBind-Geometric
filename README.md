@@ -4,15 +4,11 @@
 
 # AstroBind-Geometric
 
-This repository holds the code for a machine-learning model that tests how far the geometry of
-a binding site alone determines how strongly a molecule binds to interstellar water ice. The
-geometries the model reads come from density functional theory.
-
-A gradient-boosted regression model is trained on 1,308 adsorbate-cluster structures using 41
-inputs: 27 geometric descriptors, one binary indicator and 13 species-identity columns. Every
-result comes from leave-one-cluster-out (LOCO) cross-validation, in which clusters of
-near-identical ice geometry are held out together, giving a pooled coefficient of determination
-of 0.890 and a mean absolute error of 329 K.
+This repository contains the code, trained model and data for Ahmad & Walsh (2026), which tests
+how far the geometry of a binding site determines how strongly a molecule binds to interstellar
+water ice. Under cross-validation, the model predicts the DFT binding energies of 1308 binding
+sites with R² = 0.89 and a mean absolute error of 329 K. One script reproduces every results
+figure and table in the paper.
 
 ## The paper
 
@@ -75,7 +71,6 @@ deposit/              the data files released alongside this code, CC BY 4.0
 figures/              the seven figures the code draws, named figure_2 to figure_8
 notebooks/            four notebooks: the held-out sets and target, the results, the desorption
                       spectra, and the structure gallery; executed copies in notebooks/html/
-overleaf_figures/     the same figures under the file names the manuscript uses
 results/              result tables and the trained model
 scripts/              the pipeline, in order, with run_all.py as the entry point
 src/astrobind/        the package: geometry, groups, target, descriptors, models, evaluation, figures, desorption
@@ -85,7 +80,8 @@ src/astrobind/        the package: geometry, groups, target, descriptors, models
 
 Figure 1 of the paper is a workflow diagram, drawn by hand rather than produced by this code.
 
-- Figures 2 to 7 and Tables 2 to 8 come from `scripts/04_figures_and_tables.py`.
+- Figures 2 to 7 and Tables 2 to 8 come from `scripts/04_figures_and_tables.py`, which
+  writes Tables 4, 5, 7 and 8 from the results of `scripts/03_evaluate.py`.
 - Figure 8 comes from `scripts/07_tpd.py`.
 - Table 1 and the numbers quoted in the text come from `scripts/06_manuscript_numbers.py`.
 
@@ -95,31 +91,10 @@ them with what the pipeline builds.
 
 ## Reproducibility
 
-Every model is seeded, and a run from a clean clone reproduces every table, figure
-and data file byte for byte when the environment is the same. Between the two pinned
-environments (the conda environment in `environment.yml` and the pip environment in
-`requirements.txt`) every cross-validated prediction of the model is identical, and so
-is every number in the abstract, in Table 1 and in the appendix tables of input
-definitions, hyperparameter sensitivity, cross-validation by held-out set, training-set
-size and uncertainty calibration. Other library versions are not pinned, and can give
-slightly different predictions.
-
-The comparison with other machine-learning methods (Appendix A) is the exception.
-Between a conda environment, which links MKL, and a pip environment, which links
-OpenBLAS, the linear regression moves from an R2 of 0.870 and a mean absolute error of
-381 K to 0.871 and 376 K, and the random forest and gradient boosting rows move in the
-third decimal place of R2.
-The baselines are fitted with the thirteen collinear species columns, so the
-least-squares problem behind the linear model is rank deficient and its solution
-depends on the library. The values reported in the paper are those of the conda
-environment in `environment.yml`.
-
-## Cross-validation
-
-Cross-validation holds out one cluster at a time, and clusters of near-identical ice geometry are
-held out together, giving 14 held-out sets. Each structure is assigned to its set by aligning
-its twelve water oxygens with reference cluster geometries; the cluster label from the file name is kept as
-`file_label`.
+Every model is seeded, so a run from a clean clone in the `environment.yml` environment
+reproduces every figure and table byte for byte. In a pip environment the comparison of
+machine-learning methods can differ in the third decimal place of R2, because the two
+environments link different linear-algebra libraries, and the paper reports the conda values.
 
 ## Data
 

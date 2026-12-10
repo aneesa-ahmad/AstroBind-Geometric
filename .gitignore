@@ -15,3 +15,6 @@ ENV/
 # run logs, which record local paths
 results/*_log.txt
 *.log
+
+# The manuscript copies of the figures, rewritten locally by the pipeline
+overleaf_figures/
