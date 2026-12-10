@@ -2,7 +2,7 @@
   "upload_type": "software",
   "title": "AstroBind-Geometric",
   "version": "1.0.0",
-  "publication_date": "2026-11-16",
+  "publication_date": "2026-12-10",
   "license": "BSD-3-Clause",
   "description": "<p>Code for predicting binding energy distributions of 13 species on amorphous solid water from geometric descriptors of the binding site. A gradient-boosted regression model is trained on 1,308 adsorbate-cluster structures using 41 inputs: 27 geometric descriptors, one binary indicator and 13 species-identity columns. Performance is measured by leave-one-cluster-out (LOCO) cross-validation, in which clusters of near-identical ice geometry are held out together, giving a pooled coefficient of determination of 0.890 and a mean absolute error of 329 K.</p><p>The repository reproduces every results figure and table of the accompanying paper (Figures 2 to 8 and Tables 1 to 8) with a single command. Binding energies are counterpoise-corrected and zero-point corrected, following the dataset of Ahmad et al. (2026).</p>",
   "keywords": [
