@@ -47,6 +47,17 @@ the desorption spectra.
 
 Run time: about 4 minutes on a laptop.
 
+Figure 1 of the paper is a workflow diagram, drawn by hand rather than produced by this code.
+
+- Figures 2 to 7 and Tables 2 to 8 come from `scripts/04_figures_and_tables.py`, which
+  writes Tables 4, 5, 7 and 8 from the results of `scripts/03_evaluate.py`.
+- Figure 8 comes from `scripts/07_tpd.py`.
+- Table 1 and the numbers quoted in the text come from `scripts/06_manuscript_numbers.py`.
+
+`scripts/verify_deposit.py` is a check rather than a step of the pipeline: it rebuilds all 1,308
+model inputs and the target from the deposited data and the published structures and compares
+them with what the pipeline builds.
+
 ## Notebooks
 
 Three notebooks, each executed and saved as HTML in `notebooks/html/` so they can be read
@@ -74,19 +85,6 @@ results/              result tables and the trained model
 scripts/              the pipeline, in order, with run_all.py as the entry point
 src/astrobind/        the package: geometry, groups, target, descriptors, models, evaluation, figures, desorption
 ```
-
-## What produces what
-
-Figure 1 of the paper is a workflow diagram, drawn by hand rather than produced by this code.
-
-- Figures 2 to 7 and Tables 2 to 8 come from `scripts/04_figures_and_tables.py`, which
-  writes Tables 4, 5, 7 and 8 from the results of `scripts/03_evaluate.py`.
-- Figure 8 comes from `scripts/07_tpd.py`.
-- Table 1 and the numbers quoted in the text come from `scripts/06_manuscript_numbers.py`.
-
-`scripts/verify_deposit.py` is a check rather than a step of the pipeline: it rebuilds all 1,308
-model inputs and the target from the deposited data and the published structures and compares
-them with what the pipeline builds.
 
 ## Reproducibility
 
