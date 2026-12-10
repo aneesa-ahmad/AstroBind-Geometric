@@ -54,3 +54,23 @@ references:
       - family-names: Walsh
         given-names: Catherine
         orcid: "https://orcid.org/0000-0001-6078-786X"
+  - type: data
+    title: "Binding energy distributions and associated optimised structures for binding of methanol-related species to water ice clusters"
+    doi: "10.5281/zenodo.20764134"
+    year: 2026
+    authors:
+      - family-names: Ahmad
+        given-names: Aneesa
+        orcid: "https://orcid.org/0009-0005-6138-492X"
+      - family-names: Walsh
+        given-names: Catherine
+        orcid: "https://orcid.org/0000-0001-6078-786X"
+      - family-names: Vogt-Geisse
+        given-names: Stefan
+        orcid: "https://orcid.org/0000-0002-3102-1774"
+      - family-names: Silva Vera
+        given-names: Gabriela
+        orcid: "https://orcid.org/0009-0009-8178-4700"
+      - family-names: Sainsbury-Martinez
+        given-names: Felix
+        orcid: "https://orcid.org/0000-0003-0304-7931"
