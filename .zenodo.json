@@ -1,6 +1,6 @@
 {
   "upload_type": "software",
-  "title": "AstroBind-Geometric",
+  "title": "AstroBind-Geometric: code for predicting binding energy distributions on interstellar water ice from geometric surface descriptors",
   "version": "1.0.0",
   "publication_date": "2026-12-10",
   "license": "BSD-3-Clause",

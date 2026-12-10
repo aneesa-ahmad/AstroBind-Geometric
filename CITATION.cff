@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: AstroBind-Geometric
+title: "AstroBind-Geometric: code for predicting binding energy distributions on interstellar water ice from geometric surface descriptors"
 message: "If you use this software, please cite both the software and the paper."
 type: software
 version: 1.0.0
