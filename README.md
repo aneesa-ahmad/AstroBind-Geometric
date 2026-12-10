@@ -45,10 +45,11 @@ Both environments pin jupyter, so the notebooks run in either.
 python3 scripts/run_all.py
 ```
 
-This assigns every structure to its cross-validation held-out set, builds the target, runs the
-cross-validation and ablations, writes the figures and tables, assembles the data files, and
-simulates the desorption spectra. It takes about four minutes on a laptop, most of it in
-the cross-validation of `03_evaluate.py`.
+This assigns every structure to its held-out set, builds the target, runs the cross-validation
+and reduced-input tests, writes the figures and tables, assembles the data files and simulates
+the desorption spectra.
+
+Run time: about 4 minutes on a laptop.
 
 ## Notebooks
 
