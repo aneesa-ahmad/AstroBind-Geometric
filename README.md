@@ -90,7 +90,7 @@ src/astrobind/        the package: geometry, groups, target, descriptors, models
 
 Every model is seeded, so a run from a clean clone in the `environment.yml` environment
 reproduces every figure and table byte for byte. In a pip environment the comparison of
-machine-learning methods can differ in the third decimal place of R2, because the two
+machine-learning methods can differ in the third decimal place of R², because the two
 environments link different linear-algebra libraries, and the paper reports the conda values.
 
 ## Data
@@ -98,21 +98,22 @@ environments link different linear-algebra libraries, and the paper reports the 
 The binding energies derive from the dataset of Ahmad et al. (2026), ApJ, 1006, 225, which covers
 15 ASW12 clusters. The 894 geometries in that dataset record (doi:10.5281/zenodo.20764134, CC BY
 4.0) and the 535 in the data record for this work (doi:10.5281/zenodo.24284769) together cover
-all 1,429 structures, and the repository reproduces from both together rather than from either
-alone. The binding energies here agree with those in the dataset record to the precision given
-there.
+all 1,429 structures, and the repository uses both. The binding energies here agree with those
+in the dataset record to the precision given there.
 
 `deposit/README.md` describes every deposited file, its columns and its units.
 
 ## Citing
 
-Please cite the paper, the software and the data:
+Please cite the paper, the software and both datasets:
 
 - Ahmad, A. and Walsh, C. (2026), arXiv:2608.22069
 - Ahmad, A. and Walsh, C. (2026), *AstroBind-Geometric*, version 1.0.0, Zenodo
 - Ahmad, A. and Walsh, C. (2026), *Dataset for "AstroBind: Machine learning prediction of
   binding energy distributions on interstellar water ice from geometric surface descriptors"*,
-  version 1.0.0, doi:10.5281/zenodo.24284769
+  doi:10.5281/zenodo.24284769
+- Ahmad, A., Walsh, C., Vogt-Geisse, S., Silva Vera, G. and Sainsbury-Martinez, F. (2026),
+  doi:10.5281/zenodo.20764134
 
 Machine-readable metadata is in `CITATION.cff`.
 
