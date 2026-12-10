@@ -18,3 +18,9 @@ results/*_log.txt
 
 # The manuscript copies of the figures, rewritten locally by the pipeline
 overleaf_figures/
+
+# The structure gallery and its renders, kept locally only
+notebooks/structure_gallery.ipynb
+notebooks/html/structure_gallery.html
+notebooks/ngl_export/
+structure_views/

@@ -49,7 +49,7 @@ Run time: about 4 minutes on a laptop.
 
 ## Notebooks
 
-Four notebooks, each executed and saved as HTML in `notebooks/html/` so they can be read
+Three notebooks, each executed and saved as HTML in `notebooks/html/` so they can be read
 without running anything:
 
 | notebook | what it shows | executed |
@@ -57,7 +57,6 @@ without running anything:
 | `notebooks/01_groups_and_target.ipynb` | how each structure is assigned to its held-out set, and how the target is built | [HTML](notebooks/html/01_groups_and_target.html) |
 | `notebooks/02_model_results.ipynb` | Figures 2 to 8 and Tables 1 to 8, with the headline performance | [HTML](notebooks/html/02_model_results.html) |
 | `notebooks/03_tpd.ipynb` | the simulated desorption spectra of Appendix B | [HTML](notebooks/html/03_tpd.html) |
-| `notebooks/structure_gallery.ipynb` | six methanol binding sites rendered from the DFT geometries | [HTML](notebooks/html/structure_gallery.html) |
 
 Run `python3 scripts/run_all.py` before running any of them; they read what the pipeline
 writes. The HTML was produced from a clean clone in the environment of `environment.yml`
@@ -69,8 +68,8 @@ with `jupyter nbconvert --execute --to html`.
 data/                 structures, per-functional energies, zero-point corrections, input definitions
 deposit/              the data files released alongside this code, CC BY 4.0
 figures/              the seven figures the code draws, named figure_2 to figure_8
-notebooks/            four notebooks: the held-out sets and target, the results, the desorption
-                      spectra, and the structure gallery; executed copies in notebooks/html/
+notebooks/            three notebooks: the held-out sets and target, the results, and the
+                      desorption spectra; executed copies in notebooks/html/
 results/              result tables and the trained model
 scripts/              the pipeline, in order, with run_all.py as the entry point
 src/astrobind/        the package: geometry, groups, target, descriptors, models, evaluation, figures, desorption
